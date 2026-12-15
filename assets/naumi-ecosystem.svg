@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="464" viewBox="0 0 1280 464" role="img" aria-labelledby="eco-title eco-desc">
+  <title id="eco-title">Naumi Ecosystem Architecture</title>
+  <desc id="eco-desc">Three-layer architecture of the Naumi suite: Client &amp; Studio Layer, Agent Runtime &amp; Enterprise Control Plane, and Unified Infrastructure &amp; Data Plane.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f9fbff"/>
+      <stop offset="100%" stop-color="#eef4ff"/>
+    </linearGradient>
+    <linearGradient id="indigoBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5865e8"/>
+      <stop offset="100%" stop-color="#7c86ff"/>
+    </linearGradient>
+    <linearGradient id="cyanBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3b9cb8"/>
+      <stop offset="100%" stop-color="#6cc3dc"/>
+    </linearGradient>
+    <linearGradient id="slateBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="464" rx="20" fill="url(#bg)" stroke="#dbe4f6" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="40" y="42" fill="#18223d" font-family="Segoe UI,PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="20" font-weight="700">Naumi 全家桶系统架构全景  ·  Naumi Ecosystem Architecture</text>
+  <text x="1240" y="42" text-anchor="end" fill="#64748b" font-family="Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="600">END-TO-END AI &amp; ENTERPRISE SUITE</text>
+
+  <!-- LAYER 1: CLIENTS & WORKBENCHES -->
+  <text x="40" y="76" fill="#4555cf" font-family="Segoe UI,PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="0.8">01 · 端侧与业务工作台  /  CLIENTS &amp; STUDIO LAYER</text>
+
+  <!-- Card 1: Naumi Visual Studio -->
+  <rect x="40" y="88" width="384" height="104" rx="14" fill="#ffffff" stroke="#cfd8f6" stroke-width="1.2"/>
+  <rect x="40" y="88" width="384" height="5" rx="2.5" fill="url(#indigoBar)"/>
+  <text x="60" y="118" fill="#18223d" font-family="Segoe UI,PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="16" font-weight="700">Naumi Visual Studio</text>
+  <rect x="348" y="101" width="58" height="20" rx="10" fill="#eef1ff"/>
+  <text x="377" y="115" text-anchor="middle" fill="#4555cf" font-family="Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700">PUBLIC</text>
+  <text x="60" y="142" fill="#475569" font-family="Segoe UI,PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="12.5">AI 电商视觉创作工作站 · 节点式无限画布 · 27 项工具</text>
+  <text x="60" y="164" fill="#64748b" font-family="Segoe UI,PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="12">商品生图 / 批量套图 / 创作 Agent / 生图 Skills / 竞品台</text>
+  <text x="60" y="182" fill="#4555cf" font-family="Consolas,monospace" font-size="11">Next.js · TypeScript · Canvas · Multi-Provider</text>
+
+  <!-- Card 2: Naumi Desktop -->
+  <rect x="448" y="88" width="384" height="104" rx="14" fill="#ffffff" stroke="#c3e3ee" stroke-width="1.2"/>
+  <rect x="448" y="88" width="384" height="5" rx="2.5" fill="url(#cyanBar)"/>
+  <text x="468" y="118" fill="#18223d" font-family="Segoe UI,PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="16" font-weight="700">Naumi Desktop</text>
+  <rect x="756" y="101" width="58" height="20" rx="10" fill="#e8f6fa"/>
+  <text x="785" y="115" text-anchor="middle" fill="#2c7f99" font-family="Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700">PUBLIC</text>
+  <text x="468" y="142" fill="#475569" font-family="Segoe UI,PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="12.5">跨平台桌面协同工作台 · 基于 Agent Harness (dsh)</text>
+  <text x="468" y="164" fill="#64748b" font-family="Segoe UI,PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="12">企业中台统一鉴权 / 模型配额下发 / 常驻后台 / 自动更新</text>
+  <text x="468" y="182" fill="#2c7f99" font-family="Consolas,monospace" font-size="11">Electron · Node.js · NSIS · MCP / PAT Auth</text>
+
+  <!-- Card 3: Naumi Collaboration Center -->
+  <rect x="856" y="88" width="384" height="104" rx="14" fill="#ffffff" stroke="#cfd8f6" stroke-width="1.2"/>
+  <rect x="856" y="88" width="384" height="5" rx="2.5" fill="url(#indigoBar)"/>
+  <text x="876" y="118" fill="#18223d" font-family="Segoe UI,PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="16" font-weight="700">Naumi 协作中心（Design Ops）</text>
+  <rect x="1152" y="101" width="70" height="20" rx="10" fill="#f1f5f9"/>
+  <text x="1187" y="115" text-anchor="middle" fill="#475569" font-family="Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700">PRIVATE</text>
+  <text x="876" y="142" fill="#475569" font-family="Segoe UI,PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="12.5">运营 × 设计全链路需求、派单、制作与验收工作区</text>
+  <text x="876" y="164" fill="#64748b" font-family="Segoe UI,PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="12">不可变版本交付 / 专业审核与业务验收分离 / 数字员工桥接</text>
+  <text x="876" y="182" fill="#4555cf" font-family="Consolas,monospace" font-size="11">Next.js 16 · PostgreSQL RLS · S3 / NAS</text>
+
+  <!-- Connector arrows Layer 1 -> Layer 2 -->
+  <g stroke="#94a3b8" stroke-width="1.5" fill="none">
+    <line x1="232" y1="192" x2="232" y2="218"/>
+    <line x1="640" y1="192" x2="640" y2="218"/>
+    <line x1="1048" y1="192" x2="1048" y2="218"/>
+    <line x1="232" y1="205" x2="1048" y2="205" stroke-dasharray="4 4"/>
+  </g>
+  <circle cx="232" cy="218" r="3" fill="#5865e8"/>
+  <circle cx="640" cy="218" r="3" fill="#3b9cb8"/>
+  <circle cx="1048" cy="218" r="3" fill="#5865e8"/>
+
+  <!-- LAYER 2: AGENT RUNTIME & CONTROL PLANE -->
+  <text x="40" y="238" fill="#2c7f99" font-family="Segoe UI,PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="0.8">02 · 智能体运行时与企业控制面  /  AGENT RUNTIME &amp; CONTROL PLANE</text>
+
+  <!-- Card 4: NaumiAgent -->
+  <rect x="40" y="250" width="584" height="100" rx="14" fill="#ffffff" stroke="#cfd8f6" stroke-width="1.2"/>
+  <rect x="40" y="250" width="6" height="100" rx="3" fill="url(#indigoBar)"/>
+  <text x="64" y="279" fill="#18223d" font-family="Segoe UI,PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="16" font-weight="700">NaumiAgent · 多模型 AI Agent 运行时</text>
+  <rect x="548" y="262" width="58" height="20" rx="10" fill="#eef1ff"/>
+  <text x="577" y="276" text-anchor="middle" fill="#4555cf" font-family="Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700">PUBLIC</text>
+  <text x="64" y="303" fill="#475569" font-family="Segoe UI,PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="12.5">多协议路由（OpenAI / Anthropic / Google GenAI）· 统一工具权限与预算控制 · 长期记忆</text>
+  <text x="64" y="324" fill="#64748b" font-family="Segoe UI,PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="12">/goal 持续目标循环 · /forge 工具锻造与自演进 · Node TUI / Textual / Web / REST &amp; WebSocket</text>
+  <text x="64" y="341" fill="#4555cf" font-family="Consolas,monospace" font-size="11">Python · LiteLLM · SQLite · Chroma · Node Terminal UI</text>
+
+  <!-- Bidirectional bridge -->
+  <line x1="624" y1="300" x2="656" y2="300" stroke="#5865e8" stroke-width="2" stroke-dasharray="3 3"/>
+  <circle cx="640" cy="300" r="4" fill="#4aa6c2"/>
+
+  <!-- Card 5: Naumi Middle Platform -->
+  <rect x="656" y="250" width="584" height="100" rx="14" fill="#ffffff" stroke="#c3e3ee" stroke-width="1.2"/>
+  <rect x="656" y="250" width="6" height="100" rx="3" fill="url(#cyanBar)"/>
+  <text x="680" y="279" fill="#18223d" font-family="Segoe UI,PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="16" font-weight="700">Naumi 企业中台 · 经营与 AI 生态控制面</text>
+  <rect x="1152" y="262" width="70" height="20" rx="10" fill="#f1f5f9"/>
+  <text x="1187" y="276" text-anchor="middle" fill="#475569" font-family="Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700">PRIVATE</text>
+  <text x="680" y="303" fill="#475569" font-family="Segoe UI,PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="12.5">多维数据权限（@MallDataScope）· 多渠道经营驾驶舱 · AI 每日简报 · 供应链与知识库 SOP</text>
+  <text x="680" y="324" fill="#64748b" font-family="Segoe UI,PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="12">AI 积分配额账本 · 供应商热切流 · PAT 开放网关（/api/open/v1）· 7 大标准 MCP/dsh 工具</text>
+  <text x="680" y="341" fill="#2c7f99" font-family="Consolas,monospace" font-size="11">Spring Boot 3.4 · JDK 21 · Vue 3 · Redis · WebSocket · Flyway</text>
+
+  <!-- LAYER 3: UNIFIED INFRASTRUCTURE -->
+  <text x="40" y="382" fill="#475569" font-family="Segoe UI,PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="0.8">03 · 基础设施、数据管道与工程治理  /  INFRASTRUCTURE &amp; DATA PLANE</text>
+
+  <g font-family="Segoe UI,PingFang SC,Microsoft YaHei,Arial,sans-serif">
+    <rect x="40" y="394" width="228" height="48" rx="10" fill="#ffffff" stroke="#d5dff2"/>
+    <text x="154" y="415" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="700">New API 模型聚合网关</text>
+    <text x="154" y="432" text-anchor="middle" fill="#64748b" font-size="11">统一路由 · 梯度计费 · 故障切换</text>
+
+    <rect x="283" y="394" width="228" height="48" rx="10" fill="#ffffff" stroke="#d5dff2"/>
+    <text x="397" y="415" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="700">ERP 全量数据管道</text>
+    <text x="397" y="432" text-anchor="middle" fill="#64748b" font-size="11">多渠道单品归因 · 库存 DOS 同步</text>
+
+    <rect x="526" y="394" width="228" height="48" rx="10" fill="#ffffff" stroke="#d5dff2"/>
+    <text x="640" y="415" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="700">S3 / NAS 分级媒体存储</text>
+    <text x="640" y="432" text-anchor="middle" fill="#64748b" font-size="11">SHA-256 校验 · 夜间错峰归档回收</text>
+
+    <rect x="769" y="394" width="228" height="48" rx="10" fill="#ffffff" stroke="#d5dff2"/>
+    <text x="883" y="415" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="700">PostgreSQL RLS · Redis</text>
+    <text x="883" y="432" text-anchor="middle" fill="#64748b" font-size="11">行级租户隔离 · 幂等回执与乐观锁</text>
+
+    <rect x="1012" y="394" width="228" height="48" rx="10" fill="#ffffff" stroke="#d5dff2"/>
+    <text x="1126" y="415" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="700">Ops Vault &amp; AGENTS.md</text>
+    <text x="1126" y="432" text-anchor="middle" fill="#64748b" font-size="11">AES-256-GCM 零明文 · 多 Agent 规范</text>
+  </g>
+</svg>
