@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="336" viewBox="0 0 1280 336" role="img" aria-labelledby="title desc">
-  <title id="title">JesstLe — Creator of Naumi Ecosystem</title>
-  <desc id="desc">JesstLe GitHub Profile Banner for the Naumi Ecosystem: AI Visual Studio, NaumiAgent, Desktop Workbench, Collaboration Center, and Enterprise Middle Platform.</desc>
+  <title id="title">JesstLe — AI Agent Runtime, Local LLM Inference &amp; Naumi Ecosystem</title>
+  <desc id="desc">JesstLe GitHub Profile Banner highlighting AI Agent Runtime, 2x DGX Spark EXL3 Local Inference, Computer Use, Open-Source Engineering, and the Naumi Ecosystem.</desc>
   <defs>
     <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#f8faff"/>
@@ -31,37 +31,37 @@
   <circle cx="965" cy="272" r="110" fill="#dff3f9" opacity="0.55"/>
 
   <!-- Top accent pill -->
-  <rect x="64" y="46" width="336" height="30" rx="15" fill="#ffffff" stroke="#d5dff5" stroke-width="1.2"/>
+  <rect x="64" y="46" width="448" height="30" rx="15" fill="#ffffff" stroke="#d5dff5" stroke-width="1.2"/>
   <circle cx="84" cy="61" r="5" fill="url(#pillGlow)"/>
-  <text x="98" y="66" fill="#425082" font-family="Segoe UI,PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="13" font-weight="600" letter-spacing="1.1">NAUMI ECOSYSTEM · INVENTOR &amp; ARCHITECT</text>
+  <text x="98" y="66" fill="#425082" font-family="Segoe UI,PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="13" font-weight="600" letter-spacing="1.05">AI AGENT SYSTEMS · LOCAL INFERENCE · COMPUTER USE</text>
 
   <!-- Main identity -->
   <text x="60" y="168" fill="#18223d" font-family="Segoe UI,Arial,sans-serif" font-size="96" font-weight="800" letter-spacing="-4.5">JesstLe</text>
   <rect x="434" y="156" width="44" height="8" rx="4" fill="url(#pillGlow)"/>
 
   <!-- Subtitle -->
-  <text x="64" y="214" fill="#3a496f" font-family="Segoe UI,PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="600">Naumi 全家桶发明人 · AI 原生视觉创作、智能体运行时与企业协同生态</text>
-  <text x="64" y="242" fill="#63739a" font-family="Segoe UI,Arial,sans-serif" font-size="14.5" font-weight="500">Visual Studio  ·  Multi-Model Agent Runtime  ·  Desktop Harness  ·  Design Ops  ·  Middle Platform</text>
+  <text x="64" y="214" fill="#3a496f" font-family="Segoe UI,PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="600">AI Agent 运行时、本地量化推理与前沿系统工程 · Naumi 生态架构师</text>
+  <text x="64" y="242" fill="#63739a" font-family="Segoe UI,Arial,sans-serif" font-size="14.5" font-weight="500">Multi-Model Agent Runtime  ·  2× DGX Spark EXL3  ·  Browser Automation  ·  Open Source</text>
 
   <!-- Bottom divider & module chips -->
-  <line x1="64" y1="266" x2="730" y2="266" stroke="#cfd8ed" stroke-width="1"/>
-  <circle cx="730" cy="266" r="3.5" fill="#4aa6c2"/>
+  <line x1="64" y1="266" x2="778" y2="266" stroke="#cfd8ed" stroke-width="1"/>
+  <circle cx="778" cy="266" r="3.5" fill="#4aa6c2"/>
 
   <g font-family="Segoe UI,PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="12.5" font-weight="600">
-    <rect x="64" y="282" width="118" height="28" rx="14" fill="#eef1ff" stroke="#cfd7fb"/>
-    <text x="123" y="300" text-anchor="middle" fill="#4555cf">Naumi Studio</text>
+    <rect x="64" y="282" width="166" height="28" rx="14" fill="#eef1ff" stroke="#cfd7fb"/>
+    <text x="147" y="300" text-anchor="middle" fill="#4555cf">2× DGX Spark EXL3</text>
 
-    <rect x="192" y="282" width="112" height="28" rx="14" fill="#eef1ff" stroke="#cfd7fb"/>
-    <text x="248" y="300" text-anchor="middle" fill="#4555cf">NaumiAgent</text>
+    <rect x="240" y="282" width="114" height="28" rx="14" fill="#eef1ff" stroke="#cfd7fb"/>
+    <text x="297" y="300" text-anchor="middle" fill="#4555cf">NaumiAgent</text>
 
-    <rect x="314" y="282" width="128" height="28" rx="14" fill="#e8f6fa" stroke="#bde3ee"/>
-    <text x="378" y="300" text-anchor="middle" fill="#2c7f99">Naumi Desktop</text>
+    <rect x="364" y="282" width="132" height="28" rx="14" fill="#e8f6fa" stroke="#bde3ee"/>
+    <text x="430" y="300" text-anchor="middle" fill="#2c7f99">Naumi Desktop</text>
 
-    <rect x="452" y="282" width="132" height="28" rx="14" fill="#e8f6fa" stroke="#bde3ee"/>
-    <text x="518" y="300" text-anchor="middle" fill="#2c7f99">协作中心 Ops</text>
+    <rect x="506" y="282" width="114" height="28" rx="14" fill="#e8f6fa" stroke="#bde3ee"/>
+    <text x="563" y="300" text-anchor="middle" fill="#2c7f99">AGENTS.md</text>
 
-    <rect x="594" y="282" width="124" height="28" rx="14" fill="#ffffff" stroke="#cfd8ed"/>
-    <text x="656" y="300" text-anchor="middle" fill="#3a496f">企业中台 Core</text>
+    <rect x="630" y="282" width="122" height="28" rx="14" fill="#ffffff" stroke="#cfd8ed"/>
+    <text x="691" y="300" text-anchor="middle" fill="#3a496f">Naumi Studio</text>
   </g>
 
   <!-- Right isometric Naumi ecosystem cube & orbital nodes -->
@@ -70,7 +70,7 @@
     <path d="M-36 155 116 58l152 97-152 97Z" fill="none" stroke="#d5dff5" stroke-width="1.2"/>
     <path d="m-36 121 0 34m304-34v34" stroke="#c7d2f0" stroke-width="1.2"/>
 
-    <!-- Core Naumi isometric prism -->
+    <!-- Core isometric prism -->
     <path d="m50 69 65-41 65 41-26 17-39-25-39 25Z" fill="#a7aefe"/>
     <path d="m180 69 0 88-65 42v-36l39-25V86Z" fill="url(#ribbon)"/>
     <path d="m115 163-65-41v35l65 42Z" fill="#3f4dc3"/>

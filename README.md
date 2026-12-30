@@ -1,118 +1,126 @@
 <p align="center">
-  <img src="./assets/header.svg" alt="JesstLe — Creator of Naumi Ecosystem" width="100%" />
+  <img src="./assets/header.svg" alt="JesstLe — AI Agent Systems, Local LLM Inference &amp; Naumi Ecosystem" width="100%" />
 </p>
 
 <p align="center">
-  <a href="#naumi-生态系统全景"><strong>Naumi 生态全景</strong></a> ·
-  <a href="#开源与公开项目"><strong>公开项目</strong></a> ·
-  <a href="#技术栈与工程理念"><strong>技术栈与理念</strong></a> ·
-  <a href="#开源贡献"><strong>开源贡献</strong></a>
+  <a href="#本地推理与量化实验"><strong>本地推理与基准</strong></a> ·
+  <a href="#agent-系统与-naumi-生态"><strong>Agent 与 Naumi 生态</strong></a> ·
+  <a href="#开源贡献"><strong>开源贡献</strong></a> ·
+  <a href="#技术栈与工程能力"><strong>技术栈</strong></a> ·
+  <a href="#其他公开项目"><strong>其他公开项目</strong></a>
 </p>
 
 ---
 
 ## 关于我
 
-你好，我是 **JesstLe（Jessy Le）**，**Naumi 全家桶（Naumi Ecosystem）的发明人与核心架构师**。
+你好，我是 **JesstLe（Jessy Le）**，长期专注于 **AI Agent 运行时、Computer Use / 浏览器自动化、本地量化推理与前沿系统原型开发**，也是 **Naumi 生态** 的核心架构师。
 
-我长期专注于 **AI 原生生产力系统、多模型 Agent 运行时、跨平台桌面端与企业级协作中台** 的全栈架构与工程落地。从底层模型网关、Agent 工具锻造、无限可视化创作画布，到多角色生产协作、行级安全隔离数据库与自动化运维底座，我致力于把 AI 能力真正编织进真实业务与团队日常工作流中。
-
-技术栈横跨 **TypeScript / Next.js / Vue 3 / Electron、Python / FastAPI / LiteLLM、Java / Spring Boot 3.4、Rust / Tauri 与 C#**，同时持续向开源 AI 工程工具社区提交问题修复与能力改进。
+我习惯直接从英文源码、运行日志和受控实验切入技术问题：拆解主流编程 Agent 的上下文与工具执行机制，在 **2× NVIDIA DGX Spark（GB10）** 实机上复现与调优前沿量化推理框架并沉淀可复现基准，并持续向外部开源生态提交带回归测试的最小可验证修复。
 
 ---
 
-## Naumi 生态系统全景
+## 本地推理与量化实验
 
+### [dsv41-flash-1214-dgx-spark-recipe](https://github.com/JesstLe/dsv41-flash-1214-dgx-spark-recipe) <sup>Public</sup>
+
+基于 **2× NVIDIA DGX Spark（GB10，128 GB 统一内存 × 2，双轨 200GbE ConnectX-7 RoCEv2）** 与 TensorFold（Zig + CUDA `sm_121`），对 **DeepSeek-V4.1-Flash-1214（EXL3 `2.92 bpw`，1M 上下文 / 1.5M KV 池 / 4 并发）** 完成的实战部署、驱动升级、双协议网关与可复现压测配方：
+
+| 测试项（`2× GB10`, `PARALLEL=4`） | 升级前（`580.x`） | 升级后（**`595.112.07`**） | 提升幅度 |
+|---|---:|---:|---:|
+| **单路 Decode（`T=0`）** | `43.2 tok/s` | **`61.2 tok/s`** | **+41.7%** |
+| **代码生成（`C=1, T=0.7, 768 tok`）** | `90.9 tok/s`（`465 ms`） | **`104.6 tok/s`**（**`321 ms`**） | **+15.1%** |
+| **Prefill 2K** | `1,835.5 tok/s` | **`2,365.5 tok/s`** | **+28.9%** |
+| **4 并发总吞吐（`thinking OFF / ON`）** | `119.4 / 114.2 tok/s` | **`131.0 / 126.3 tok/s`** | **+9.7% / +10.6%** |
+
+- **系统层排错与加速**：解决 Secure Boot 阻断 DKMS 无签名驱动问题（Canonical 签名预编译模块 + 双机锁频 `0,2200`）；编写 ModelScope 8 线程断点续传 + SHA-256 校验脚本拉取 203 GB Engram 分片，实测稳跑 **`71 MB/s`（提速 ~390×）**。
+- **长上下文 OOM 根因定位**：排查 `75K+` 会话下 Head 节点桌面服务造成 `2.5–3 GiB` 内存偏斜引发 `memguard` `exit 137` 的故障，设计 `VISION_ON_WORKER=auto` 动态调度至 Worker 并兼容上游 `v1.5.2` 空闲卸载（向 [MiaAI-Lab #275](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/275) / [#313](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/313) 提交并跟进评审迭代）。
+- **协议网关与 Agent 接入**：编写 OpenAI + Anthropic `/v1/messages` 双协议别名网关（单 Key 并发限流、内部元数据剥离、JSONL 审计），打通 T3 Code / Claude Code 原生 `adaptive` 思考强度下拉控制与工具调用。
+
+---
+
+## Agent 系统与 Naumi 生态
+
+围绕「**多协议 Agent 运行时 → 桌面 Harness → 协作工程规范 → 视觉创作工作站**」构建的公开仓库矩阵：
+
+<table>
+  <tr>
+    <td width="440" valign="top">
+      <h3><a href="https://github.com/JesstLe/NaumiAgent">NaumiAgent</a> <sup>Public</sup></h3>
+      <p><strong>多模型本地 AI Agent 运行时</strong>。原生适配 OpenAI Chat/Responses、Anthropic Messages 与 Google GenAI 协议，内置 <code>naumi doctor --live</code> 分层诊断、统一工具权限与预算控制、SQLite 会话与 Chroma 长期记忆、上下文压缩、<code>/runtime</code> 运行态面板及 <code>/goal</code> / <code>/evolution</code> / <code>/forge</code> 自演进闭环。</p>
+      <p><code>Python</code> <code>LiteLLM</code> <code>Node TUI</code> <code>SQLite</code> <code>Chroma</code></p>
+    </td>
+    <td width="440" valign="top">
+      <h3><a href="https://github.com/JesstLe/naumi-desktop">Naumi Desktop</a> <sup>Public</sup></h3>
+      <p>基于官方 <code>deepseek-ai/deepseek-harness</code> 二次开发的<strong>跨平台桌面协同工作台</strong>。支持 Bot 群聊、历史检索、跨会话任务交接、企业中台统一鉴权与模型配额下发、Windows NSIS 安装器与自动更新。</p>
+      <p><code>Electron</code> <code>TypeScript</code> <code>Node.js</code> <code>DeepSeek Harness</code></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="440" valign="top">
+      <h3><a href="https://github.com/JesstLe/agent-collaboration-guidelines">AGENTS.md 工程规范</a> <sup>Public</sup></h3>
+      <p>沉淀自多 Agent 并行实战的<strong>中文工程协作与交付准则</strong>（CC BY 4.0），覆盖任务拆解、Git worktree 隔离、单一真相源、分级验证证据与可回滚交付标准。</p>
+      <p><code>AI Engineering</code> <code>Multi-Agent</code> <code>AGENTS.md</code></p>
+    </td>
+    <td width="440" valign="top">
+      <h3><a href="https://github.com/JesstLe/naumi">Naumi Visual Studio</a> <sup>Public</sup></h3>
+      <p>自托管 <strong>AI 视觉创作工作站与节点式无限画布</strong>（<a href="https://naumi.top">naumi.top</a>）。采用 PostgreSQL 持久化队列（租约/心跳/行锁/事务内令牌防失权 Worker 写回）与分层 Agent 安全边界（会话归属、工具白名单、Zod 校验与出站网络限制）。</p>
+      <p><code>TypeScript</code> <code>Next.js</code> <code>React Flow</code> <code>PostgreSQL</code></p>
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary><b>展开查看 Naumi 全家桶企业级架构全景（含私有协作中心与企业中台）</b></summary>
+<br />
 <p align="center">
   <img src="./assets/naumi-ecosystem.svg" alt="Naumi 全家桶系统架构全景" width="100%" />
 </p>
-
-**Naumi 全家桶**是一套面向 AI 时代电商视觉创作、智能体协同与企业经营治理的一体化产品矩阵，围绕「**统一创作 → 统一智能体 → 统一协作 → 统一控制面**」演进：
-
-<table>
-  <tr>
-    <td width="440" valign="top">
-      <h3><a href="https://github.com/JesstLe/naumi">Naumi Visual Studio</a> <sup>Public</sup></h3>
-      <p>自托管 <strong>AI 电商视觉创作工作站</strong>。融合商品生图、节点式无限可视化画布、侧边创作 Agent、27 项图像处理与营销工具、精选生图 Skills、批量套图与竞品工作台，打通从提示词到成品素材的一站式生产流。</p>
-      <p><code>TypeScript</code> <code>Next.js</code> <code>Canvas</code> <code>Multi-Provider</code></p>
-    </td>
-    <td width="440" valign="top">
-      <h3><a href="https://github.com/JesstLe/NaumiAgent">NaumiAgent</a> <sup>Public</sup></h3>
-      <p><strong>多模型 AI Agent 运行时</strong>。基于 LiteLLM 统一路由 OpenAI / Anthropic / Google GenAI 原生协议，内置工具权限与预算控制、SQLite 会话与 Chroma 长期记忆、<code>/goal</code> 持续目标循环及 <code>/forge</code> 自演进工具锻造，支持 Node TUI、Web 与 REST/WebSocket。</p>
-      <p><code>Python</code> <code>LiteLLM</code> <code>Node TUI</code> <code>Chroma</code></p>
-    </td>
-  </tr>
-  <tr>
-    <td width="440" valign="top">
-      <h3><a href="https://github.com/JesstLe/naumi-desktop">Naumi Desktop</a> <sup>Public</sup></h3>
-      <p>基于 Agent Harness（<code>dsh</code>）的<strong>跨平台桌面协同工作台</strong>。支持 Windows NSIS 安装器与自动更新、企业中台统一鉴权与模型配额下发、本地工具调用与常驻后台协同，把企业 AI 能力延伸至员工本机桌面。</p>
-      <p><code>Electron</code> <code>TypeScript</code> <code>Node.js</code> <code>MCP</code></p>
-    </td>
-    <td width="440" valign="top">
-      <h3><a href="https://github.com/JesstLe/agent-collaboration-guidelines">AGENTS.md 工程规范</a> <sup>Public</sup></h3>
-      <p>沉淀自 Naumi 全家桶多 Agent 协作实战的<strong>中文工程交付准则</strong>，涵盖产品设计还原、服务端权限边界、隔离环境验证、不可变审计记录与可回滚交付标准。</p>
-      <p><code>AI Engineering</code> <code>Multi-Agent</code> <code>Delivery SOP</code></p>
-    </td>
-  </tr>
-  <tr>
-    <td width="440" valign="top">
-      <h3>Naumi 协作中心（Design Ops） <sup>Enterprise</sup></h3>
-      <p>面向运营与设计团队的<strong>需求、派单、制作与验收工作区</strong>。支持组织级 RBAC 与细粒度数据范围隔离、接单与独立开工计时、不可变版本交付、专业审核与业务验收分离、数字员工桥接及 S3/NAS 媒体分级存储。</p>
-      <p><code>Next.js 16</code> <code>PostgreSQL RLS</code> <code>S3 / NAS</code></p>
-    </td>
-    <td width="440" valign="top">
-      <h3>Naumi 企业中台 &amp; 数据底座 <sup>Enterprise</sup></h3>
-      <p><strong>多渠道电商经营与 AI 生态控制面</strong>。集成多维数据权限（<code>@MallDataScope</code>）、经营驾驶舱与 AI 每日简报、供应链履约与 ERP 数据管道、企业知识库 SOP、AI 积分账本、New API 聚合网关、<code>naumi-pat</code> 开放工具网关与 AES-256-GCM 零明文运维底座。</p>
-      <p><code>Spring Boot 3.4</code> <code>Vue 3</code> <code>Redis</code> <code>WebSocket</code></p>
-    </td>
-  </tr>
-</table>
-
----
-
-## 技术栈与工程理念
-
-| 领域 | 核心技术与实践 |
-|---|---|
-| **AI & Agent 系统** | 多协议模型路由（OpenAI / Anthropic / Gemini）、New API 聚合与梯度计费、MCP / Harness 工具编排、RAG & 长期记忆、多 Agent 并行交付 |
-| **全栈应用架构** | TypeScript、Next.js、React、Vue 3、Spring Boot 3.4 (JDK 21)、Python / FastAPI、Electron / Tauri v2、Rust、C# |
-| **数据安全与一致性** | PostgreSQL 行级隔离（RLS）、事务 + 乐观锁 revision + 幂等回执、不可变审核/交付历史、AES-256-GCM 零明文密钥治理 |
-| **交付与运维底座** | Docker 多阶段隔离构建、蓝绿切流与独立回退槽位、S3 / NAS 冷热分级归档校验、端到端浏览器与隔离库自动化回归 |
-
----
-
-## 开源与公开项目
-
-除 Naumi 生态外，我也在 GitHub 维护多个桌面工具、知识管理与业务系统公开仓库：
-
-<table>
-  <tr>
-    <td width="290" valign="top">
-      <h4><a href="https://github.com/JesstLe/OpenKnowledge">OpenKnowledge</a></h4>
-      <p>本地智能知识管理助手，整合文档管理、语义搜索与 RAG 问答。</p>
-      <p><code>Next.js</code> <code>FastAPI</code> <code>PostgreSQL</code></p>
-    </td>
-    <td width="290" valign="top">
-      <h4><a href="https://github.com/JesstLe/Task_NeXus_Pro">Task_NeXus_Pro</a></h4>
-      <p>基于 Tauri v2 的桌面性能优化工具，覆盖 CPU 调度、进程管理与内存优化。</p>
-      <p><code>Tauri v2</code> <code>React</code> <code>Rust</code></p>
-    </td>
-    <td width="290" valign="top">
-      <h4><a href="https://github.com/JesstLe/erp">erp</a></h4>
-      <p>面向门店经营的通用 ERP 系统，涵盖会员、预约排班、收银与经营报表。</p>
-      <p><code>C#</code> <code>ERP</code></p>
-    </td>
-  </tr>
-</table>
+</details>
 
 ---
 
 ## 开源贡献
 
-持续参与外部开源生态的问题修复与回归验证，以下为五项代表贡献（**2 项已合并**）：
+习惯从英文源码、Issue 与测试套件定位根因并提交带回归测试的最小修复（已合并 **2 项**，审核中 **2 项**）：
 
-- **[t3code #21654](https://github.com/pingdotgg/t3code/pull/21654)（已合并）** — 针对 eCryptfs 的 143 字节文件名限制，对超长 ID 采用 SHA-256 摘要标识并兼容旧历史迁移；新增 11 个回归用例，终端管理模块 109 项测试通过。
-- **[ECDICT #149](https://github.com/skywind3000/ECDICT/pull/149)（已合并）** — 修复 Python 3 导出 StarDict 时的 `str`/`bytes` 类型错误，补充空词典与多语言导出测试；回归覆盖 Python 2.7 / 3.12 / 3.14。
-- **[Qwen Code #16115](https://github.com/QwenLM/qwen-code/pull/16115)（已提交）** — 修复多图片路径粘贴时错误合并的问题，支持独立引号与转义空格；新增 21 项回归测试，输入组件 291 项测试通过。
-- **[Google harness2 #164](https://github.com/google-research/harness2/pull/164)（已提交）** — 在 Hook 配置校验阶段拦截非字符串 matcher，防止整份 Hook 文件被静默忽略，补充无效/有效/混合分组回归测试。
-- **[new-api #7466](https://github.com/QuantumNous/new-api/pull/7466)（已关闭）** — 为密码注册增加独立的按 IP 限流预算，兼容 Redis 与内存路径，超限返回 `HTTP 429` 与 `Retry-After`。
+- **[pingdotgg/t3code #21654](https://github.com/pingdotgg/t3code/pull/21654)（已合并）** — 定位超长 delegated thread ID 触及 eCryptfs 143 字节文件名上限导致 worktree 初始化失败的问题，采用 SHA-256 摘要映射并兼容旧历史迁移；新增 11 个回归用例，终端管理模块 109 项测试通过。
+- **[skywind3000/ECDICT #149](https://github.com/skywind3000/ECDICT/pull/149)（已合并）** — 修复 Python 3 导出 StarDict `.ifo` 二进制流时的 `str`/`bytes` 类型报错，补充空词典与多语言回归测试，覆盖 Python 2.7 / 3.12 / 3.14。
+- **[google-research/harness2 #164](https://github.com/google-research/harness2/pull/164)（审核中）** — 对照 Codex `0.144.6` Rust 源码 `MatcherGroup.matcher` 定义，在 Hook 配置校验阶段拦截非字符串 matcher，防止整份 Hook 文件被静默忽略并补齐回归测试。
+- **[linyqh/NarratoAI #288](https://github.com/linyqh/NarratoAI/pull/288)（审核中）** — 定位无 BOM UTF-16LE 字幕被误判为 UTF-8 导致静默乱码覆盖的根因，重构编码探测与回归校验。
+- **上游排错与跟进记录**：[MiaAI-Lab #275](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/275) / [#313](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/313)（双 DGX Spark 长上下文显存偏斜 `VISION_ON_WORKER=auto`）、[QwenLM/qwen-code #16115](https://github.com/QwenLM/qwen-code/pull/16115)（终端多图片路径粘贴修复与 21 项回归测试）。
+
+---
+
+## 技术栈与工程能力
+
+| 领域 | 核心技术与实践 |
+|---|---|
+| **AI Agent 与协议** | Claude Code / Codex / Cursor / OpenCode 源码与机制拆解、OpenAI / Anthropic / Gemini 原生协议路由、MCP Server、SessionStart Hooks、上下文压缩、记忆与多 Agent 并行编排 |
+| **本地推理与底层系统** | 2× NVIDIA DGX Spark（GB10）实机部署、EXL3 / FITQ 2.0 量化实验、TensorFold（CUDA `sm_121`）调优、Linux 驱动与内存排错、可复现单流/并发吞吐评测、Rust / Windows API |
+| **浏览器自动化与全栈** | Playwright、Chrome DevTools Protocol (CDP)、Set-of-Mark 与 Accessibility Tree 交互、Python（FastAPI / asyncio）、TypeScript（Next.js / React / Node.js / Electron）、Go |
+| **数据一致性与交付** | PostgreSQL（RLS / 行锁 / 租约队列）、Redis / Celery、SQLite / Chroma、Docker 多阶段构建与蓝绿回退、隔离环境自动化回归 |
+
+---
+
+## 其他公开项目
+
+<table>
+  <tr>
+    <td width="290" valign="top">
+      <h4><a href="https://github.com/JesstLe/Task_NeXus_Pro">Task_NeXus_Pro</a></h4>
+      <p>基于 Tauri v2 + Rust 的 Windows 进程与 CPU 拓扑调度工具，支持大小核/X3D 亲和性与工作集内存优化。</p>
+      <p><code>Tauri v2</code> <code>Rust</code> <code>Windows API</code></p>
+    </td>
+    <td width="290" valign="top">
+      <h4><a href="https://github.com/JesstLe/OpenSynapse">OpenSynapse</a></h4>
+      <p>多模型 AI 知识复利系统，整合墨墨 SSP-MMC 间隔重复算法、D3.js 知识图谱与 CLI 工作流。</p>
+      <p><code>React 19</code> <code>TypeScript</code> <code>PostgreSQL</code></p>
+    </td>
+    <td width="290" valign="top">
+      <h4><a href="https://github.com/JesstLe/OpenKnowledge">OpenKnowledge</a></h4>
+      <p>本地文档知识库与 RAG 问答助手，打通文档解析、Embedding、pgvector 检索与对话链路。</p>
+      <p><code>Next.js</code> <code>FastAPI</code> <code>pgvector</code></p>
+    </td>
+  </tr>
+</table>
